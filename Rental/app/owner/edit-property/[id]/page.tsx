@@ -262,7 +262,7 @@ function EditPropertyContent() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-primary" />
-            <span className="text-xl font-bold">PropertyHub</span>
+            <span className="text-xl font-bold">Rentify</span>
           </Link>
 
           <div className="flex items-center gap-4">

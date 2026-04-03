@@ -121,7 +121,7 @@ function OwnerProfileContent() {
       return
     }
     
-    let existingProfile = {}
+    let existingProfile: any = {}
     try {
       const saved = localStorage.getItem("userProfile")
       if (saved) {

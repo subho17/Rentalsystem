@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 
 export default function DiagnosticsPage() {
-  const [status, setStatus] = useState<any>({})
+  const [status, setStatus] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -27,22 +27,20 @@ export default function DiagnosticsPage() {
 
         setStatus((prev) => ({
           ...prev,
-          session: sessionError ? `✗ ${sessionError.message}` : sessionData ? "✓ Session exists" : "✓ No session (expected)",
-          sessionError: sessionError?.message || "",
+          session: sessionError ? `✗ ${sessionError.message}` : sessionData?.session ? "✓ Session exists" : "✓ No session (expected)",
         }))
 
         // Try to ping a simple query
-        const { data: testData, error: testError } = await supabase
+        const { error: testError } = await supabase
           .from("profiles")
-          .select("count()")
-          .single()
+          .select("*", { count: "exact", head: true })
+          .limit(1)
 
         setStatus((prev) => ({
           ...prev,
           database: testError
             ? `✗ ${testError.message} (${testError.code})`
             : "✓ Database connected",
-          databaseError: testError?.message || "",
         }))
       } catch (error: any) {
         setStatus((prev) => ({

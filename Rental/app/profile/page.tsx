@@ -162,7 +162,7 @@ function ProfileContent() {
       toast.error("Please fill in all required fields")
       return
     }
-    let existingProfile = {}
+    let existingProfile: any = {}
     try {
       const saved = localStorage.getItem("userProfile")
       if (saved) {
